@@ -17,9 +17,9 @@ const BASE_RUNNER_SCALE = 0.56;
 // Forgiving jump physics & capped speed ramp
 const GRAVITY = 1850;
 const JUMP_VELOCITY = -760;
-const START_SPEED = 305;
-const MAX_SPEED = 560;
-const SPEED_RAMP = 4.2;
+const START_SPEED = 340;
+const MAX_SPEED = 780;
+const SPEED_RAMP = 7.0;
 
 // Power-up durations (seconds)
 const DOUBLE_SCORE_DURATION = 15;
