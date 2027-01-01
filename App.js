@@ -1337,7 +1337,7 @@ export default function App() {
         }
       }
 
-      // Skill-based pattern director: even mix of map obstacles + slightly more pipes
+      // Deterministic pattern director: zero RNG on obstacles or spacing
       g.spawnTimer += dt;
       if (!isJetpack && g.landingGraceTimer <= 0 && g.spawnTimer >= g.nextSpawnIn) {
         g.spawnTimer = 0;
@@ -1392,7 +1392,7 @@ export default function App() {
           );
           bubbleX = spawnX + 8 * s;
           bubbleY = bottomH + 104 * s;
-          g.nextSpawnIn = 1.58;
+          g.nextSpawnIn = 1.62;
         } else if (beat === 4) {
           const clearance = 114 * s;
           const topPipeH = Math.max(40 * s, playableHeight - clearance);
@@ -1411,11 +1411,11 @@ export default function App() {
             { id: g.nextId++, x: spawnX - 10 * s, y: 12 * s, r: coinR, collected: false },
             { id: g.nextId++, x: spawnX + 34 * s, y: 12 * s, r: coinR, collected: false }
           );
-          if (currentMap.airborneObstacle && progress > 0.25) {
+          if (currentMap.airborneObstacle) {
             const air = currentMap.airborneObstacle;
             g.obstacles.push({
               id: g.nextId++,
-              x: spawnX + 330 * s,
+              x: spawnX + 460 * s,
               w: air.w * s,
               h: air.h * s,
               kind: air.kind,
@@ -1426,7 +1426,7 @@ export default function App() {
           }
           bubbleX = spawnX + 12 * s;
           bubbleY = 18 * s;
-          g.nextSpawnIn = 1.46;
+          g.nextSpawnIn = 1.65;
         } else if (beat === 1) {
           const obsW = otherTemplate.w * s;
           const obsH = otherTemplate.h * s;
@@ -1448,7 +1448,7 @@ export default function App() {
           );
           bubbleX = spawnX + 10 * s;
           bubbleY = arcStart + 54 * s;
-          g.nextSpawnIn = 1.42;
+          g.nextSpawnIn = 1.45;
         } else {
           const pipeH = (beat === 0 ? 64 : 58) * s;
           const pipeW = 44 * s;
@@ -1470,8 +1470,7 @@ export default function App() {
           );
           bubbleX = spawnX + 10 * s;
           bubbleY = arcStart + 54 * s;
-          const minGap = 1.35 - progress * 0.24;
-          g.nextSpawnIn = minGap + Math.random() * 0.22;
+          g.nextSpawnIn = 1.46 - progress * 0.24;
         }
 
         if (g.powerUpBeat % 4 === 2) {
@@ -1500,7 +1499,7 @@ export default function App() {
       const nextObs = [];
 
       for (const obs of g.obstacles) {
-        const obsSpeed = obs.kind === 'topPipe' ? activeSpeed : obs.airborne ? activeSpeed * 1.12 : activeSpeed;
+        const obsSpeed = activeSpeed;
         const nextX = obs.x - obsSpeed * dt;
 
         if (isJetpack && nextX < rx + 190 * s) {
